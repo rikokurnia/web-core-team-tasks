@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --sky-deep: #0374da;
+  --sky-mid: #1a8df0;
+  --sky-light: #69bbfc;
+  --sky-mist: #f6faff;
+  --surface-card: #ffffff;
+  --ink-obsidian: #0b0d12;
+  --ink-muted: #5c6678;
+  --status-live: #48b86d;
+}
+
+@theme inline {
+  --color-background: var(--sky-mist);
+  --color-foreground: var(--ink-obsidian);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-mid: var(--sky-mid);
+  --color-sky-light: var(--sky-light);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  background-color: var(--sky-mist);
+  color: var(--ink-obsidian);
+  -webkit-tap-highlight-color: rgba(26, 141, 240, 0.16);
+}
+
+/* Hero display vertical icy fade matching reference overlap */
+.hero-headline-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.98) 44%,
+    rgba(240, 249, 255, 0.86) 70%,
+    rgba(224, 243, 255, 0.54) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature frosted cobalt pill navigation */
+.capsule-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.19) 0%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px -10px rgba(2, 54, 118, 0.28);
+}
+
+.capsule-glass-pill-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.capsule-glass-pill-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+}
+
+/* Elevated travel card shadows calibrated for bright sky background */
+.hero-card-shadow-light {
+  box-shadow:
+    0 24px 48px -14px rgba(4, 66, 146, 0.30),
+    0 8px 20px -8px rgba(4, 66, 146, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.hero-card-shadow-dark {
+  box-shadow:
+    0 32px 64px -14px rgba(2, 34, 82, 0.52),
+    0 14px 28px -10px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Single orchestrated page-load entrance (honors reduced motion) */
+@keyframes hero-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-enter-delay-1 {
+  animation: hero-enter-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-hero-enter-delay-2 {
+  animation: hero-enter-up 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-enter,
+  .animate-hero-enter-delay-1,
+  .animate-hero-enter-delay-2 {
+    animation: none;
+  }
+}
